@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Review for{{ product.name }}
+{% endblock %}
+
+{% block content %}
+    <div class="container my-5">
+        <h2 class="mb-4" style="font-family: 'Times New Roman', serif;">
+            Review for: {{ product.name }}
+        </h2>
+        
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="card p-3 mb-4">
+                    <img 
+                        src="{{ url_for('static', filename=product.image) }}" 
+                        alt="{{ product.name }}" 
+                        class="img-fluid mb-3"
+                        style="height: 200px; object-fit: cover;"
+                    >
+                    <h5>{{ product.name }}</h5>
+                    <p class="small text-muted mb-0">SKU: {{ product._id }}</p>
+                    <p class="mb-0">${{ "%.2f"|format(product.price) }}</p>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                
+                <form method="POST" action="{{ url_for('views.submit_review', product_id=product._id) }}">
+                    
+                    
+                    <div class="mb-3">
+                        <label for="review_title" class="form-label">Title  <span class="text-danger">*</span></label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="review_title" 
+                               name="review_title" 
+                               maxlength="100" 
+                               value="{{ review_title if review_title is defined else '' }}"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="review_description" class="form-label">Description <span class="text-danger">*</span></label>
+                        <textarea class="form-control" 
+                                  id="review_description" 
+                                  name="review_description" 
+                                  rows="5" 
+                                  required>{{ review_description if review_description is defined else '' }}</textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="rating" class="form-label">Rating (1-5)</label>
+                        <select class="form-select" id="rating" name="rating" required>
+                            {% for i in range(5, 0, -1) %}
+                                <option value="{{ i }}" {% if (rating|default('5')|int) == i %} selected {% endif %}>{{ i }} Star</option> 
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    
+                    {% if suggested_data is defined and suggested_data %}
+                        
+                        <hr>
+                        <h4 class="mt-4 mb-3 text-primary">Recommended</h4>
+                        
+                        <div class="alert alert-info" role="alert">
+                            Predicted Recommendation: 
+                            <strong class="mx-1">{{ suggested_data.display_text }}</strong>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label d-block">Comfirm your recomenedation?</label>
+                            
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="final_recommend_ind" id="radioRecommended" value="1" 
+                                    {% if suggested_data.suggested_label == '1' %} checked {% endif %}>
+                                <label class="form-check-label text-success" for="radioRecommended">
+                                    I recomened this product.
+                                </label>
+                            </div>
+                            
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="final_recommend_ind" id="radioNotRecommended" value="0" 
+                                    {% if suggested_data.suggested_label == '0' %} checked {% endif %}>
+                                <label class="form-check-label text-danger" for="radioNotRecommended">
+                                    I do not recomened this product.
+                                </label>
+                            </div>
+                        </div>
+
+                        <input type="hidden" name="suggested_label" value="{{ suggested_data.suggested_label }}">
+                        
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-success btn-lg" type="submit">
+                                Comfirm and Submit Review
+                            </button>
+                        </div>
+
+                    {% else %}
+                        
+                        
+                        <input type="hidden" name="review_title" value="{{ review_title if review_title is defined else '' }}">
+                        <input type="hidden" name="review_description" value="{{ review_description if review_description is defined else '' }}">
+                        <input type="hidden" name="rating" value="{{ rating if rating is defined else 5 }}">
+                        
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-primary btn-lg" type="submit">
+                                See Suggested Recommendation
+                            </button>
+                        </div>
+                    {% endif %}
+
+                    <a href="{{ url_for('views.product_detail', product_id=product._id) }}" class="btn btn-secondary mt-3">Canceal</a>
+
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

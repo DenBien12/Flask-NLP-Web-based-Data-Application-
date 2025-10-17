@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {{ product.name }} | Chi tiết sản phẩm
+{% endblock %}
+
+{% block content %}
+    <div class="container my-5">
+        <div class="row">
+            
+            <div class="col-lg-6">
+                <img 
+                    src="{{ url_for('static', filename=product.image) }}" 
+                    alt="{{ product.name }}" 
+                    class="img-fluid"
+                    style="object-fit: cover; max-height: 800px; width: 100%;"
+                >
+            </div>
+
+            <div class="col-lg-6 ps-lg-5">
+                
+                <h2 class="mb-1" style="font-family: 'Times New Roman', serif; font-weight: 400; font-size: 1.5rem;">
+                    {{ product.name }}
+                </h2>
+                <p class="mb-4" style="font-size: 1.1rem;">
+                    ${{ "%.2f"|format(product.price) }}
+                </p>
+                <div class="mb-5">
+                <p class="small text-uppercase mb-3" style="letter-spacing: 0.1em;">SELECT SIZE</p>
+
+                {% set available_sizes = ['XS', 'S', 'M', 'L', 'XL'] %} 
+                
+                <div class="size-grid">
+                    {% for size in available_sizes %}
+                        <label class="size-option">
+                            <input type="radio" name="size" value="{{ size }}" {% if size == 'S' %} checked {% endif %}>
+                            <span class="size-label">{{ size }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+                
+                <div class="border-top mt-4 pt-3">
+                    <p class="small text-uppercase mb-0">Size & Fit</p>
+                </div>
+            </div>
+
+                <div class="d-grid gap-2 mb-4">
+                        <button class="btn btn-dark py-3" type="button">
+                            Add to Shopping Bag
+                        </button>
+                </div>
+                
+                <div class="mb-4">
+                    <p>{{ product.description }}</p>
+                </div>
+                
+            </div>
+        </div>
+                <div class="mb-5 border-top pt-4">
+                    <a href="{{ new_review_url }}" class="btn btn-outline-dark">
+                        Write new review
+                    </a>
+                </div>
+        <div class="row mt-5">
+            <div class="col-md-12">
+                <h3 class="mb-4" style="font-family: 'Times New Roman', serif;">Customer Reviews</h3>
+                
+                {% if reviews %}
+                    {% for review in reviews %}
+                        <div class="card card-body mb-3">
+                            {% if review.recommended_ind == 1 %}
+                                <span class="badge bg-success text-white mb-2" style="width: fit-content;">
+                                    ✅ Recommended
+                                </span>
+                            {% else %}
+                                <span class="badge bg-danger text-white mb-2" style="width: fit-content;">
+                                    ❌ Not Recommended
+                                </span>
+                            {% endif %}
+                            
+                            <h5 class="mb-1">{{ review.title }}</h5>
+                            <span class="text-warning small mb-2">Rating: {{ review.rating }} / 5</span>
+                            <p class="mb-2">{{ review.description }}</p>
+                            <p class="small text-muted mb-0">
+                                Sent At: {{ review.date }}
+                            </p>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="text-secondary">No review yet.</p>
+                {% endif %}
+            </div>
+        </div>
+        
+    </div>
+{% endblock %}
