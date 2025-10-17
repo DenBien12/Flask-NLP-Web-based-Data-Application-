@@ -1,36 +1,26 @@
-# ==================================
-# Các file tự động tạo và môi trường
-# ==================================
 
-# Môi trường ảo
 .venv/
 venv/
 env/
 
-# Byte-compiled Python files
+
 __pycache__/
 *.pyc
 
-# IDEs và Thư mục cá nhân (Ví dụ VS Code)
+
 .vscode/
 
-# ==================================
-# Các file Dữ liệu và Mô hình Lớn
-# ==================================
 
-# Dữ liệu huấn luyện, dữ liệu thô
 *.csv
 *.xlsx
 *.zip
 
-# Các file mô hình đã tuần tự hóa (BẮT BUỘC)
+
 *.pkl
 *.bin
 *.model
 
-# ==================================
-# Mô hình cụ thể của bạn
-# ==================================
+
 fasttext_model.bin
 fasttext_model.bin.wv.vectors_ngrams.npy
 logistic_regression_model.pkl

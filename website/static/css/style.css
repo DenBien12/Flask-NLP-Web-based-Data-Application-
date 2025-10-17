@@ -93,3 +93,8 @@
 .size-option:not(:has(input[type="radio"]:checked)) {
     border: 1px solid #ccc;
 }
+
+.hover-shadow-sm:hover {
+    box-shadow: 0 0.3rem 0.8rem rgba(0, 0, 0, 0.15);
+    transition: box-shadow 0.2s ease-in-out;
+}

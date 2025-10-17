@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="review-detail">
+  <h2>{{ product.name }}</h2>
+  <h3>Review: {{ review.title }}</h3>
+  <p><strong>Rating:</strong> {{ review.rating }}/5</p>
+  <p><strong>Recommendation:</strong>
+    {% if review.recommended_ind == 1 %}
+      <span style="color: green;">Recommended</span>
+    {% else %}
+      <span style="color: red;">Not Recommended</span>
+    {% endif %}
+  </p>
+  <p><strong>Description:</strong> {{ review.description }}</p>
+  <p><em>Posted on {{ review.date }}</em></p>
+
+  <a href="{{ url_for('views.product_detail', product_id=product._id) }}">← Back to Product</a>
+</div>
+{% endblock %}

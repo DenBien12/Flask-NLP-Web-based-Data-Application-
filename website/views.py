@@ -183,5 +183,18 @@ def submit_review(product_id):
         product_reviews.append(new_review_entry)
         review_id_counter += 1
         
-        return redirect(url_for('views.product_detail', product_id=product_id))
+        return redirect(url_for('views.review_detail', product_id=product_id, review_id=new_review_entry['_id']))
+
+@views.route('/product/<product_id>/review/<review_id>')
+def review_detail(product_id, review_id):
+    product = next((item for item in products if item["_id"] == product_id), None)
+    review = next((r for r in product_reviews if r['_id'] == review_id and r['product_id'] == product_id), None)
     
+    if not product or not review:
+        return "Review not found", 404
+
+    return render_template(
+        "review_detail.html",
+        product=product,
+        review=review
+    )
