@@ -34,4 +34,4 @@ __pycache__/
 fasttext_model.bin
 fasttext_model.bin.wv.vectors_ngrams.npy
 logistic_regression_model.pkl
-tfidf_vectorizer.pkl
+tfidf_vectorizer.pklfasttext_model.bin.wv.vectors_ngrams.npy
