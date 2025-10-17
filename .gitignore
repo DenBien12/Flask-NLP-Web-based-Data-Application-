@@ -31,7 +31,7 @@ __pycache__/
 # ==================================
 # Mô hình cụ thể của bạn
 # ==================================
+fasttext_model.bin
+fasttext_model.bin.wv.vectors_ngrams.npy
 logistic_regression_model.pkl
 tfidf_vectorizer.pkl
-fasttext_model.bin
-assignment3_II.csv
